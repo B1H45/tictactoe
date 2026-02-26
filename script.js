@@ -7,14 +7,18 @@ const gameboard = (() => {
         if (gameboard[y * 3 + x] == "  ") {
             gameboard[y * 3 + x] = mark;
             capacity++;
+            return true;
         }
+        return false;
     }
 
     const markI = (mark, i) => {
         if (gameboard[i] == "  ") {
             gameboard[i] = mark;
             capacity++;
+            return true;
         }
+        return false;
     }
 
     const clear = () => {
@@ -158,10 +162,12 @@ const game = ((gameboard, display) => {
             won = "none";
             while (won == "none") {
                 const spot = await display.getInput(gameState);
-                gameboard.markI(gameState, spot);
+                const successfulMark = gameboard.markI(gameState, spot);
                 display.update();
-                if (gameState == "X") gameState = "O";
-                else gameState = "X";
+                if (successfulMark) {
+                    if (gameState == "X") gameState = "O";
+                    else gameState = "X";
+                }
                 won = checkWin();
             }
             if (won == player1.getMark()) { player1.increaseScore(); }
